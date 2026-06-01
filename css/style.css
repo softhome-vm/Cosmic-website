@@ -1,0 +1,1801 @@
+@charset "UTF-8";
+
+:root {
+    --hover-scale: 1.2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    border: 0;
+    outline: 0;
+}
+
+html {
+    width: 100%;
+}
+
+html,
+body {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #0a0e1a;
+    background-image: url("../images/fon.gif");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+body.main-page,
+body.with-sidebars {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header,
+footer {
+    flex-shrink: 0;
+}
+
+.main-wrap {
+    margin-bottom: 100px;
+}
+
+.main-page .main-wrap {
+    flex: 1;
+    display: block;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.with-sidebars .main-wrap {
+    flex: 1;
+    display: flex;
+    gap: 0;
+    min-height: 0;
+    width: 100%;
+}
+
+@supports not (display: flex) {
+    .with-sidebars .main-wrap {
+        display: block;
+    }
+
+    #page-content #left {
+        float: left;
+    }
+
+    #page-content #right {
+        float: right;
+    }
+
+    #page-content #content {
+        float: left;
+        width: calc(100% - 440px);
+    }
+
+    #page-content .main-wrap::after {
+        content: "";
+        display: block;
+        clear: both;
+    }
+}
+
+header {
+    width: 100%;
+    min-height: 64px;
+    padding: 12px 0;
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+footer {
+    width: 100%;
+    font-size: 1em;
+    font-family: 'Times New Roman', sans-serif;
+    color: #fff;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    min-height: 5vh;
+    overflow: hidden;
+}
+
+a {
+    color: #0bdf27;
+    transition: all 0.3s ease-in-out;
+}
+
+img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+}
+
+#title {
+    display: inline-block;
+    padding: 10px 24px;
+    color: #fff;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s ease-in-out;
+}
+
+#title:hover {
+    background-color: #05c736;
+}
+
+#like-sticker-wrap {
+    position: absolute;
+    right: 50px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+#like-sticker {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transform: rotate(-8deg);
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#like-sticker::before {
+    content: "☀️";
+    font-size: 1.5rem;
+    line-height: 1;
+    display: block;
+    transform: rotate(8deg);
+    animation: planet-sticker-cycle 6s linear infinite;
+    animation-play-state: paused;
+}
+
+#like-sticker:hover,
+#like-sticker:focus,
+#like-sticker:focus-visible {
+    transform: rotate(-5deg) scale(1.08);
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.7);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+    outline: none;
+}
+
+#like-sticker:focus::before,
+#like-sticker:focus-visible::before {
+    animation-play-state: running;
+}
+
+@keyframes planet-sticker-cycle {
+    0% {
+        content: "☀️";
+        transform: scale(1) rotate(8deg);
+    }
+
+    10% {
+        content: "☀️";
+        transform: scale(0) rotate(8deg);
+    }
+
+    10.001% {
+        content: "🌑";
+        transform: scale(0) rotate(8deg);
+    }
+
+    20% {
+        content: "🌑";
+        transform: scale(1) rotate(8deg);
+    }
+
+    30% {
+        content: "🌑";
+        transform: scale(0) rotate(8deg);
+    }
+
+    30.001% {
+        content: "🪐";
+        transform: scale(0) rotate(8deg);
+    }
+
+    40% {
+        content: "🪐";
+        transform: scale(1) rotate(8deg);
+    }
+
+    50% {
+        content: "🪐";
+        transform: scale(0) rotate(8deg);
+    }
+
+    50.001% {
+        content: "🌎";
+        transform: scale(0) rotate(8deg);
+    }
+
+    60% {
+        content: "🌎";
+        transform: scale(1) rotate(8deg);
+    }
+
+    70% {
+        content: "🌎";
+        transform: scale(0) rotate(8deg);
+    }
+
+    70.001% {
+        content: "🛰️";
+        transform: scale(0) rotate(8deg);
+    }
+
+    80% {
+        content: "🛰️";
+        transform: scale(1) rotate(8deg);
+    }
+
+    90% {
+        content: "🛰️";
+        transform: scale(0) rotate(8deg);
+    }
+
+    95% {
+        content: "🌟";
+        transform: scale(0) rotate(8deg);
+    }
+
+    100% {
+        content: "🌟";
+        transform: scale(1) rotate(8deg);
+    }
+}
+
+#page-content #left,
+#page-content #right {
+    flex: 0 0 220px;
+    width: 220px;
+    background: linear-gradient(to bottom);
+    border-right: 1px solid;
+    position: relative;
+    align-self: stretch;
+    padding: 24px 18px;
+    overflow-y: auto;
+    order: 3;
+    border-right: none;
+}
+
+#page-content #left {
+    order: 1;
+}
+
+#page-content #left,
+#page-content #right,
+#page-content #right .info-sidebar {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: 0.98rem;
+    line-height: 1.5;
+    color: #f3f3f3;
+}
+
+#page-content #right .info-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+#page-content #right .info-sidebar h2 {
+    font-size: 0.9rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+#page-content #right .info-sidebar ul {
+    list-style: disc;
+    padding-left: 20px;
+}
+
+#page-content #right .info-sidebar li {
+    margin-bottom: 50px;
+}
+
+#page-content .side-menu ul {
+    gap: 50px;
+}
+
+#page-content .side-menu a {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding: 10px 12px;
+    min-height: 76px;
+    border-radius: 14px;
+    font-weight: 500;
+    color: #fff;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.7);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+#nav-solar a {
+    background-image: url("../images/solar_backgroud.jpg");
+}
+
+#nav-mercury a {
+    background-image: url("../images/mercury_backround.png");
+}
+
+#nav-venus a {
+    background-image: url("../images/venus_backround.jpg");
+}
+
+#nav-earth a {
+    background-image: url("../images/earth_backgroud.png");
+}
+
+#nav-mars a {
+    background-image: url("../images/mars_backround.jpg");
+}
+
+#nav-jupiter a {
+    background-image: url("../images/jupiter_backround.png");
+}
+
+#nav-saturn a {
+    background-image: url("../images/saturn_backround.jpg");
+}
+
+#nav-uranus a {
+    background-image: url("../images/uranus_backround.jpg");
+}
+
+#nav-neptune a {
+    background-image: url("../images/neptune_backround.jpg");
+}
+
+#page-content #content {
+    order: 2;
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+    padding: 32px;
+    box-sizing: border-box;
+    overflow: visible;
+    min-height: auto;
+}
+
+@media (min-width: 700px) {
+    #page-content #content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1100px) {
+    #page-content #content {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+#page-content #content article {
+    position: relative;
+    background-color: #fafafa;
+    color: #1a1a1a;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+    transform-origin: center;
+    cursor: pointer;
+    opacity: 0;
+    transform: scale(1);
+    transition: transform 0.2s ease-out, opacity 0.25s ease;
+    animation-name: card-pop-in;
+    animation-duration: 0.65s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: forwards;
+}
+
+
+#page-content #content article img {
+    display: block;
+    width: 100%;
+    height: 260px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    object-fit: cover;
+}
+
+#page-content #content article h2 {
+    font-size: 1.35em;
+    margin: 16px 20px 8px;
+    line-height: 1.3;
+    color: #1a1a1a;
+}
+
+#page-content #content article p {
+    font-size: 1.05em;
+    margin: 0 20px 16px;
+    line-height: 1.6;
+    color: #444;
+}
+
+#page-content #content .card-trigger {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+#page-content #content article:hover {
+    transform: scale(1.04);
+}
+
+@keyframes card-pop-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+#solar-card img {
+    background-image: url("../images/solar_backgroud.jpg");
+}
+
+#mercury-card img {
+    background-image: url("../images/mercury_backround.png");
+}
+
+#venus-card img {
+    background-image: url("../images/venus_backround.jpg");
+}
+
+#earth-card img {
+    background-image: url("../images/earth_backgroud.png");
+}
+
+#mars-card img {
+    background-image: url("../images/mars_backround.jpg");
+}
+
+#jupiter-card img {
+    background-image: url("../images/jupiter_backround.png");
+}
+
+#saturn-card img {
+    background-image: url("../images/saturn_backround.jpg");
+}
+
+#uranus-card img {
+    background-image: url("../images/uranus_backround.jpg");
+}
+
+#neptune-card img {
+    background-image: url("../images/neptune_backround.jpg");
+}
+
+#thumb-hubble img {
+    background-image: url("../images/hubble_in_orbit1.jpg");
+}
+
+#thumb-jwst img {
+    background-image: url("../images/YYEB.jpg");
+}
+
+#thumb-eagle img {
+    background-image: url("../images/orel.jpg");
+}
+
+#thumb-orion img {
+    background-image: url("../images/orion.jpg");
+}
+
+#thumb-rover img {
+    background-image: url("../images/marsohod.jpg");
+}
+
+#thumb-iss img {
+    background-image: url("../images/MKC.jpg");
+}
+
+#thumb-rocket img {
+    background-image: url("../images/launch.jpg");
+}
+
+#thumb-astronaut img {
+    background-image: url("../images/astronavt.jpg");
+}
+
+#thumb-galaxy img {
+    background-image: url("../images/spyral.jpg");
+}
+
+#lightbox-hubble img {
+    background-image: url("../images/hubble_in_orbit1.jpg");
+}
+
+#lightbox-jwst img {
+    background-image: url("../images/YYEB.jpg");
+}
+
+#lightbox-eagle img {
+    background-image: url("../images/orel.jpg");
+}
+
+#lightbox-orion img {
+    background-image: url("../images/orion.jpg");
+}
+
+#lightbox-rover img {
+    background-image: url("../images/marsohod.jpg");
+}
+
+#lightbox-iss img {
+    background-image: url("../images/MKC.jpg");
+}
+
+#lightbox-rocket img {
+    background-image: url("../images/launch.jpg");
+}
+
+#lightbox-astronaut img {
+    background-image: url("../images/astronavt.jpg");
+}
+
+#lightbox-galaxy img {
+    background-image: url("../images/spyral.jpg");
+}
+
+body.main-page #content {
+    margin: 0 20px;
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+#solar {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+#solar-label {
+    display: block;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(#f09819, #ff512f);
+    border-radius: 50%;
+    box-shadow: -4px 2px 56px #e7650d;
+    cursor: pointer;
+    border: none;
+    padding: 0;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: all 0.3s ease-in-out;
+}
+
+#mercury,
+#venus,
+#earth,
+#mars,
+#jupiter,
+#saturn,
+#uranus,
+#neptune {
+    border: none;
+    padding: 0;
+    background: transparent;
+    outline: none;
+    cursor: pointer;
+    border-radius: 50%;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: absolute;
+    transform: translate(-50%, -50%);
+    transition: all 0.3s ease-in-out;
+    pointer-events: auto;
+}
+
+#mercury-orbit {
+    width: 150px;
+    height: 150px;
+}
+
+#mercury {
+    width: 20px;
+    height: 20px;
+    background-image: url("../images/mercury.png");
+    background-size: cover;
+    top: 44%;
+    left: 44%;
+    animation: mercury-orbit 3s linear infinite;
+}
+
+@keyframes mercury-orbit {
+    from {
+        transform: rotate(360deg) translateX(72px) rotate(-360deg);
+    }
+
+    to {
+        transform: rotate(0deg) translateX(72px) rotate(0deg);
+    }
+}
+
+#venus-orbit {
+    width: 210px;
+    height: 210px;
+}
+
+#venus {
+    width: 34px;
+    height: 34px;
+    background-image: url("../images/venus.jpg");
+    background-size: cover;
+    top: 43%;
+    left: 43%;
+    animation: venus-orbit 8s linear infinite;
+}
+
+@keyframes venus-orbit {
+    from {
+        transform: rotate(360deg) translateX(105px) rotate(-360deg);
+    }
+
+    to {
+        transform: rotate(0deg) translateX(105px) rotate(0deg);
+    }
+}
+
+#earth-orbit {
+    width: 300px;
+    height: 300px;
+}
+
+#earth {
+    width: 34px;
+    height: 34px;
+    background-image: url("../images/earth.png");
+    background-size: cover;
+    top: 44%;
+    left: 44%;
+    animation: earth-orbit 12s linear infinite;
+}
+
+@keyframes earth-orbit {
+    from {
+        transform: rotate(360deg) translateX(150px) rotate(-360deg);
+    }
+
+    to {
+        transform: rotate(0deg) translateX(150px) rotate(0deg);
+    }
+}
+
+#mars-orbit {
+    width: 400px;
+    height: 400px;
+}
+
+#mars {
+    width: 23px;
+    height: 23px;
+    background-image: url("../images/mars.png");
+    background-size: cover;
+    top: 47%;
+    left: 47%;
+    animation: mars-orbit 11s linear infinite;
+}
+
+@keyframes mars-orbit {
+    from {
+        transform: rotate(360deg) translateX(200px) rotate(-360deg);
+    }
+
+    to {
+        transform: rotate(0deg) translateX(200px) rotate(0deg);
+    }
+}
+
+#jupiter-orbit {
+    width: 500px;
+    height: 500px;
+}
+
+#jupiter {
+    width: 48px;
+    height: 48px;
+    background-image: url("../images/jupiter.png");
+    background-size: cover;
+    top: 45%;
+    left: 45%;
+    animation: jupiter-orbit 6s linear infinite;
+}
+
+@keyframes jupiter-orbit {
+    from {
+        transform: rotate(360deg) translateX(250px) rotate(-360deg);
+    }
+
+    to {
+        transform: rotate(0deg) translateX(250px) rotate(0deg);
+    }
+}
+
+#saturn-orbit {
+    width: 630px;
+    height: 630px;
+}
+
+#saturn {
+    width: 45px;
+    height: 45px;
+    background-image: url("../images/saturn.png");
+    top: 47%;
+    left: 47%;
+    animation: saturn-orbit 12s linear infinite;
+}
+
+@keyframes saturn-orbit {
+    from {
+        transform: rotate(360deg) translateX(315px) rotate(-360deg);
+    }
+
+    to {
+        transform: rotate(0deg) translateX(315px) rotate(0deg);
+    }
+}
+
+#saturn:hover {
+    background-size: 80%;
+}
+
+#uranus-orbit {
+    width: 750px;
+    height: 750px;
+}
+
+#uranus {
+    width: 40px;
+    height: 40px;
+    background-image: url("../images/uranus.png");
+    top: 47.5%;
+    left: 47.5%;
+    background-size: 85%;
+    animation: uranus-orbit 14s linear infinite;
+}
+
+@keyframes uranus-orbit {
+    from {
+        transform: rotate(360deg) translateX(375px) rotate(-360deg);
+    }
+
+    to {
+        transform: rotate(0deg) translateX(375px) rotate(0deg);
+    }
+}
+
+#neptune-orbit {
+    width: 850px;
+    height: 850px;
+}
+
+#neptune {
+    width: 38px;
+    height: 38px;
+    background-image: url("../images/neptume.png");
+    background-size: cover;
+    top: 47.5%;
+    left: 47.5%;
+    animation: neptune-orbit 17s linear infinite;
+}
+
+@keyframes neptune-orbit {
+    from {
+        transform: rotate(360deg) translateX(423px) rotate(-360deg);
+    }
+
+    to {
+        transform: rotate(0deg) translateX(423px) rotate(0deg);
+    }
+}
+
+#mercury-orbit,
+#venus-orbit,
+#earth-orbit,
+#mars-orbit,
+#jupiter-orbit,
+#saturn-orbit,
+#uranus-orbit,
+#neptune-orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+    background: transparent;
+    pointer-events: none;
+}
+
+@keyframes zoomInCard {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+.main-page .planet-title {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 6px;
+    visibility: hidden;
+    font-size: 0;
+    color: #fff;
+    pointer-events: none;
+    transition: all 0.3s ease-in-out;
+}
+
+.main-page #content>div>div:hover .planet-title,
+.main-page #content>div>div:focus-visible .planet-title,
+.main-page #content>div>div:focus-within .planet-title {
+    visibility: visible;
+    font-size: 14px;
+    transition: all 0.3s ease-in-out;
+}
+
+.main-page #solar-label:hover,
+.main-page #solar-label:focus-visible,
+.main-page #solar-label:focus-within {
+    width: calc(100px * var(--hover-scale));
+    height: calc(100px * var(--hover-scale));
+    animation-play-state: paused;
+    transition: all 0.3s ease-in-out;
+}
+
+.main-page #mercury:hover,
+.main-page #mercury:focus-visible,
+.main-page #mercury:focus-within,
+.main-page #venus:hover,
+.main-page #venus:focus-visible,
+.main-page #venus:focus-within,
+.main-page #earth:hover,
+.main-page #earth:focus-visible,
+.main-page #earth:focus-within,
+.main-page #mars:hover,
+.main-page #mars:focus-visible,
+.main-page #mars:focus-within,
+.main-page #jupiter:hover,
+.main-page #jupiter:focus-visible,
+.main-page #jupiter:focus-within,
+.main-page #saturn:hover,
+.main-page #saturn:focus-visible,
+.main-page #saturn:focus-within,
+.main-page #uranus:hover,
+.main-page #uranus:focus-visible,
+.main-page #uranus:focus-within,
+.main-page #neptune:hover,
+.main-page #neptune:focus-visible,
+.main-page #neptune:focus-within {
+    transform: translate(-50%, -50%) scale(var(--hover-scale));
+    animation-play-state: paused;
+    transition: all 0.3s ease-in-out;
+}
+
+.main-page .planet-popup {
+    visibility: hidden;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 0;
+    height: 0;
+    border-radius: 10% 10% 0 0;
+    overflow: hidden;
+    background-color: #fafafa;
+    color: #1a1a1a;
+    pointer-events: none;
+    z-index: 999;
+    transition: visibility 0.1s ease-in-out;
+}
+
+.main-page .planet-popup img {
+    display: block;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    width: 100%;
+    height: 200px;
+}
+
+#solar .planet-popup img {
+    background-image: url("../images/solar_backgroud.jpg");
+}
+
+#mercury .planet-popup img {
+    background-image: url("../images/mercury_backround.png");
+}
+
+#venus .planet-popup img {
+    background-image: url("../images/venus_backround.jpg");
+}
+
+#earth .planet-popup img {
+    background-image: url("../images/earth_backgroud.png");
+}
+
+#mars .planet-popup img {
+    background-image: url("../images/mars_backround.jpg");
+}
+
+#jupiter .planet-popup img {
+    background-image: url("../images/jupiter_backround.png");
+}
+
+#saturn .planet-popup img {
+    background-image: url("../images/saturn_backround.jpg");
+}
+
+#uranus .planet-popup img {
+    background-image: url("../images/uranus_backround.jpg");
+}
+
+#neptune .planet-popup img {
+    background-image: url("../images/neptune_backround.jpg");
+}
+
+.main-page #content>div>div:focus-within .planet-popup {
+    visibility: visible;
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    height: auto;
+    min-height: 260px;
+    max-height: 85vh;
+    overflow: auto;
+    pointer-events: auto;
+    z-index: 9999;
+    padding: 0 0 20px 0;
+    transition: none;
+    transform-origin: center center;
+    animation: zoomInCard 0.6s ease-out forwards;
+}
+
+.main-page #content>div:has(> div:focus-within) {
+    z-index: 1000;
+}
+
+.main-page #content>div>div:focus,
+.main-page #content>div>div:focus-within {
+    animation-play-state: paused;
+}
+
+.main-page .planet-popup h2 {
+    margin: 14px 16px 8px;
+    font-size: 1.35em;
+}
+
+.main-page .planet-popup p {
+    margin: 0 16px 12px;
+    font-size: 1em;
+    line-height: 1.5;
+}
+
+.main-page .planet-popup a {
+    padding: 6px 12px;
+    margin: 4px 16px 12px;
+    background-color: #0bdf27;
+    color: #fff;
+    border-radius: 8px;
+    display: inline-block;
+    text-decoration: none;
+}
+
+.main-page .planet-popup a:hover {
+    background-color: #05c736;
+}
+
+.planet-detail {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.4s ease-out, visibility 0.4s ease-out;
+}
+
+.planet-detail:target {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.planet-detail .cover {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    opacity: 0;
+    clip-path: circle(0% at 50% 50%);
+    transition: opacity 0.5s ease-out 0.1s, clip-path 0.7s ease-out;
+}
+
+.planet-detail:target .cover {
+    opacity: 1;
+    clip-path: circle(150% at 50% 50%);
+}
+
+#cover-solar {
+    background: linear-gradient(180deg, #f09819 0%, #ff512f 100%);
+}
+
+#cover-mercury {
+    background: #888d99;
+}
+
+#cover-venus {
+    background: #e6b87a;
+}
+
+#cover-earth {
+    background: #4a90d9;
+}
+
+#cover-mars {
+    background: #c1440e;
+}
+
+#cover-jupiter {
+    background: #c88b3a;
+}
+
+#cover-saturn {
+    background: #f4d59e;
+}
+
+#cover-uranus {
+    background: #d1e7e7;
+}
+
+#cover-neptune {
+    background: #5b5ddf;
+}
+
+.planet-detail .open-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    min-height: 100%;
+    padding: 20px 1.25rem 60px;
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transition: opacity 0.4s ease-out 0.25s, clip-path 0.65s ease-out 0.2s;
+}
+
+.planet-detail:target .open-content {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+}
+
+.planet-detail .planet-article {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    background: #fafafa;
+    color: #1a1a1a;
+    min-height: 100%;
+    padding-bottom: 3rem;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.planet-detail .planet-article::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+.planet-detail .article-header {
+    padding: 3rem 0 1.5rem;
+    text-align: left;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.25s ease-out, transform 0.35s ease-out;
+}
+
+.planet-detail:target .article-header {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.4s ease-out 0.45s, transform 0.5s ease-out 0.45s;
+}
+
+.planet-detail .article-header h1 {
+    font-size: clamp(1.85rem, 4.5vw, 2.6rem);
+    font-weight: 700;
+    margin: 0 0 0.4em;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    position: relative;
+    display: inline-block;
+    color: #1a1a1a;
+    text-wrap: balance;
+}
+
+.planet-detail .article-lead {
+    visibility: hidden;
+}
+
+.planet-detail .article-figure {
+    margin: 0;
+    padding: 0;
+    background: #1a1a1a;
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+    transition: opacity 0.25s ease-out, transform 0.35s ease-out;
+}
+
+.planet-detail:target .article-figure {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition: opacity 0.4s ease-out 0.35s, transform 0.55s ease-out 0.35s;
+}
+
+.planet-detail .article-figure img {
+    display: block;
+    height: auto;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+@media (min-width: 900px) {
+    .planet-detail .article-figure {
+        float: left;
+        width: min(420px, 42%);
+        margin: 0 1.5rem 1rem 0;
+        border-radius: 14px;
+        overflow: hidden;
+    }
+
+    .planet-detail .article-figure img {
+        max-height: 340px;
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .planet-detail .article-body {
+        padding-top: 1.75rem;
+    }
+}
+
+.planet-detail .article-body {
+    padding: 2.5rem 1.5rem 3rem;
+    max-width: none;
+    margin: 0;
+    text-align: left;
+    background: transparent;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.25s ease-out, transform 0.35s ease-out;
+}
+
+.planet-detail:target .article-body {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.35s ease-out 0.5s, transform 0.45s ease-out 0.5s;
+}
+
+.planet-detail .article-text {
+    text-align: justify;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
+.planet-detail .article-text p {
+    text-align: justify;
+    font-size: 1.0625rem;
+    line-height: 1.78;
+    margin: 0 0 1.35em;
+    hyphens: auto;
+    word-spacing: 0.02em;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+    color: #1a1a1a;
+}
+
+.planet-detail:target .article-text p:nth-of-type(1) {
+    transition-delay: 0.6s;
+}
+
+.planet-detail:target .article-text p:nth-of-type(2) {
+    transition-delay: 0.72s;
+}
+
+.planet-detail:target .article-text p:nth-of-type(3) {
+    transition-delay: 0.84s;
+}
+
+.planet-detail:target .article-text p:nth-of-type(4) {
+    transition-delay: 0.96s;
+}
+
+.planet-detail:target .article-text p:nth-of-type(5) {
+    transition-delay: 1.08s;
+}
+
+.planet-detail:target .article-text p {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.planet-detail .article-text p:last-of-type {
+    margin-bottom: 0;
+}
+
+.planet-detail .close-content {
+    position: fixed;
+    right: 20px;
+    top: 20px;
+    width: 48px;
+    height: 48px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    text-decoration: none;
+    opacity: 0;
+    transform: scale(0.85);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+    transition: background 0.25s ease, border-color 0.25s ease, opacity 0.35s ease-out 0.5s, transform 0.35s ease-out 0.5s, box-shadow 0.25s ease;
+}
+
+.planet-detail:target .close-content {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.planet-detail .close-content:hover {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+}
+
+.planet-detail .close-content div {
+    position: absolute;
+    width: 20px;
+    height: 2.5px;
+    background: #1a1a1a;
+    border-radius: 2px;
+}
+
+.planet-detail .close-content .x-1 {
+    transform: rotate(45deg);
+}
+
+.planet-detail .close-content .x-2 {
+    transform: rotate(-45deg);
+}
+
+body.gallery-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+body.gallery-page .main-wrap {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+body.gallery-page .gallery-content {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 3rem;
+    box-sizing: border-box;
+}
+
+#gallery-title {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    color: #fff;
+    margin: 0 0 0.5rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+#gallery-intro {
+    color: rgba(255, 255, 255, 0.85);
+    text-align: center;
+    margin: 0 0 2rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+    list-style: none;
+}
+
+@supports not (display: grid) {
+    #gallery-grid {
+        display: block;
+        margin: 0 -0.75rem;
+    }
+
+    .gallery-item {
+        float: left;
+        width: calc(50% - 1.5rem);
+        margin: 0 0.75rem 1.5rem;
+    }
+
+    @media (min-width: 900px) {
+        .gallery-item {
+            width: calc(33.333% - 1.5rem);
+        }
+    }
+
+    #gallery-grid::after {
+        content: "";
+        display: block;
+        clear: both;
+    }
+}
+
+.gallery-item img,
+.gallery-lightbox img {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.gallery-item {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.gallery-caption {
+    display: block;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.35);
+    text-align: center;
+}
+
+.gallery-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    box-sizing: border-box;
+    background: rgba(0, 0, 0, 0.9);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.gallery-lightbox:target {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.gallery-lightbox-close {
+    position: fixed;
+    right: 20px;
+    top: 20px;
+    width: 48px;
+    height: 48px;
+    z-index: 2001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    text-decoration: none;
+    color: transparent;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.gallery-lightbox-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.gallery-lightbox-close .x-1,
+.gallery-lightbox-close .x-2 {
+    position: absolute;
+    width: 20px;
+    height: 2.5px;
+    background: #fff;
+    border-radius: 2px;
+}
+
+.gallery-lightbox-close .x-1 {
+    transform: rotate(45deg);
+}
+
+.gallery-lightbox-close .x-2 {
+    transform: rotate(-45deg);
+}
+
+.gallery-lightbox-inner {
+    max-width: 95vw;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.gallery-lightbox-inner img {
+    max-width: 100%;
+    max-height: 80vh;
+    width: min(92vw, 1100px);
+    height: min(80vh, 700px);
+    object-fit: contain;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 8px;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+}
+
+.gallery-lightbox-caption {
+    color: #fff;
+    font-size: 1rem;
+    text-align: center;
+    margin: 0;
+    padding: 0 1rem;
+}
+
+.site-nav {
+    display: flex;
+    align-items: center;
+}
+
+.site-nav .main-menu {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0 16px;
+}
+
+.site-nav .main-menu>li {
+    position: relative;
+}
+
+.site-nav a {
+    padding: 10px 18px;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: background 0.3s ease-in-out, color 0.3s ease-in-out;
+}
+
+.site-nav a:hover {
+    background-color: #05c736;
+    color: #fff;
+}
+
+.site-nav .nav-current {
+    color: #fff;
+}
+
+.site-nav .has-submenu>p {
+    padding-right: 28px;
+    color: #fff;
+}
+
+.site-nav .submenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 8px 0;
+    min-width: 180px;
+    background-color: rgba(10, 14, 26, 0.96);
+    border-radius: 12px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+    max-height: 140px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.2s ease-out, visibility 0.2s ease-out, transform 0.2s ease-out;
+    z-index: 20;
+}
+
+.site-nav .submenu li {
+    white-space: nowrap;
+}
+
+.site-nav .submenu a {
+    display: block;
+    width: 100%;
+    border-radius: 0;
+}
+
+.site-nav .submenu a:hover {
+    background-color: #05c736;
+}
+
+.site-nav .has-submenu:focus .submenu,
+.site-nav .has-submenu:focus-within .submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.side-menu {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.side-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.side-menu a {
+    display: block;
+    padding: 6px 10px;
+    border-radius: 8px;
+    color: #1a1a1a;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: background 0.2s ease-out, color 0.2s ease-out;
+}
+
+.side-menu a:hover,
+.side-menu a:focus-visible {
+    background-color: #0bdf27;
+    color: #fff;
+}
+
+#back-to-top-wrap {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 100;
+}
+
+.back-to-top {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: rgba(11, 223, 39, 0.25);
+    color: #fff;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 1.25rem;
+    border: 1px solid rgba(11, 223, 39, 0.5);
+    transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.back-to-top:hover {
+    background: rgba(11, 223, 39, 0.45);
+    border-color: #0bdf27;
+}
+
+#planet-table-section {
+    grid-column: 1 / -1;
+    max-width: 1100px;
+    margin: 8px auto 32px;
+    padding: 0 32px 32px;
+    color: #fff;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.planet-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.5rem;
+    background: #000;
+}
+
+.planet-table th,
+.planet-table td {
+    padding: 10px 14px;
+    border: 1px solid #444;
+    text-align: left;
+    font-size: 0.95rem;
+    color: #fff;
+}
+
+.planet-table th {
+    font-weight: 600;
+}
+
+.planet-table caption {
+    margin-bottom: 15px;
+}
+
+#search-wrap {
+    position: fixed;
+    right: calc(50px + 44px + 12px);
+    top: calc(32px);
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    z-index: 1001;
+}
+
+#search-sticker {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    font-size: 1.4rem;
+    background: none;
+    line-height: 1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#search-sticker:hover {
+    background-color: #89dfda;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+    transform: scale(1.08);
+}
+
+#search-sticker.active {
+    transition: all 0.2s ease;
+    transform: scale(0);
+}
+
+#search-panel {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    overflow: hidden;
+    width: 0;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 7px 7px 7px 7px;
+    transition: width 0.35s ease, padding 0.35s ease;
+}
+
+#search-panel.open {
+    width: 350px;
+    padding: 6px 10px 6px 8px;
+}
+
+#search-input {
+    width: 200px;
+    height: 30px;
+    font-size: 13px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #fafafa;
+    flex-shrink: 0;
+    transition: border-color 0.15s;
+}
+
+#search-input:focus {
+    border-color: #4a90d9;
+    outline: none;
+}
+
+#search-input.not-found {
+    border-color: #e24b4a;
+    background: #fff0f0;
+    color: #900;
+}
+
+#search-counter {
+    font-size: 12px;
+    color: #555;
+    min-width: 44px;
+    text-align: center;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.search-btn {
+    width: 26px;
+    height: 26px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background: #fff;
+    color: #000000;
+    font-size: 13px;
+    flex-shrink: 0;
+    transition: background 0.12s;
+}
+
+.search-btn:hover {
+    background: #89dfda;
+}
+
+.search-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+mark.hit {
+    background: #ffd966;
+    color: #000;
+    border-radius: 2px;
+    padding: 0 1px;
+}
+
+mark.hit.active {
+    background: #e55;
+    color: #fff;
+}

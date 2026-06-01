@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="shortcut icon" href="images/icon.ico">
+    <title>Космический сайт — Галерея</title>
+</head>
+
+<body class="gallery-page" id="gallery-page">
+    <header>
+        <nav class="site-nav">
+            <ul class="main-menu">
+                <li><a href="index.html">Главная</a></li>
+                <li class="has-submenu" tabindex="0">
+                    <a>Планеты</a>
+                    <ul class="submenu">
+                        <li><a href="info.html#detail-solar">Солнце</a></li>
+                        <li><a href="info.html#detail-mercury">Меркурий</a></li>
+                        <li><a href="info.html#detail-venus">Венера</a></li>
+                        <li><a href="info.html#detail-earth">Земля</a></li>
+                        <li><a href="info.html#detail-mars">Марс</a></li>
+                        <li><a href="info.html#detail-jupiter">Юпитер</a></li>
+                        <li><a href="info.html#detail-saturn">Сатурн</a></li>
+                        <li><a href="info.html#detail-uranus">Уран</a></li>
+                        <li><a href="info.html#detail-neptune">Нептун</a></li>
+                    </ul>
+                </li>
+                <li><a href="gallery.html" class="nav-current">Галерея</a></li>
+            </ul>
+        </nav>
+        <div id="like-sticker-wrap">
+            <button id="like-sticker" type="button" aria-label="Космический стикер планет"></button>
+        </div>
+    </header>
+    <div class="main-wrap">
+        <div id="page-content" class="gallery-content">
+            <h1 id="gallery-title">Галерея космических изображений</h1>
+            <p id="gallery-intro">Телескопы, туманности, миссии и галактики. Нажмите на изображение для просмотра в
+                полном размере.</p>
+            <div id="gallery-grid">
+                <a href="#lightbox-hubble" class="gallery-item" id="thumb-hubble">
+                    <img>
+                    <div class="gallery-caption">Хаббл над Землёй</div>
+                </a>
+                <a href="#lightbox-jwst" class="gallery-item" id="thumb-jwst">
+                    <img>
+                    <div class="gallery-caption">Телескоп Джеймс Уэбб</div>
+                </a>
+                <a href="#lightbox-eagle" class="gallery-item" id="thumb-eagle">
+                    <img>
+                    <div class="gallery-caption">Туманность Орла</div>
+                </a>
+                <a href="#lightbox-orion" class="gallery-item" id="thumb-orion">
+                    <img>
+                    <div class="gallery-caption">Туманность Ориона</div>
+                </a>
+                <a href="#lightbox-rover" class="gallery-item" id="thumb-rover">
+                    <img>
+                    <div class="gallery-caption">Марсоход на Марсе</div>
+                </a>
+                <a href="#lightbox-iss" class="gallery-item" id="thumb-iss">
+                    <img>
+                    <div class="gallery-caption">МКС на орбите</div>
+                </a>
+                <a href="#lightbox-rocket" class="gallery-item" id="thumb-rocket">
+                    <img>
+                    <div class="gallery-caption">Запуск ракеты</div>
+                </a>
+                <a href="#lightbox-astronaut" class="gallery-item" id="thumb-astronaut">
+                    <img>
+                    <div class="gallery-caption">Выход в открытый космос</div>
+                </a>
+                <a href="#lightbox-galaxy" class="gallery-item" id="thumb-galaxy">
+                    <img>
+                    <div class="gallery-caption">Спиральная галактика</div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div id="lightbox-hubble" class="gallery-lightbox" aria-hidden="true">
+        <a href="#" class="gallery-lightbox-close" aria-label="Закрыть">
+            <div class="x-1"></div>
+            <div class="x-2"></div>
+        </a>
+        <div class="gallery-lightbox-inner">
+            <img>
+            <p class="gallery-lightbox-caption">Космический телескоп «Хаббл» на орбите Земли.</p>
+        </div>
+    </div>
+    <div id="lightbox-jwst" class="gallery-lightbox" aria-hidden="true">
+        <a href="#" class="gallery-lightbox-close" aria-label="Закрыть">
+            <div class="x-1"></div>
+            <div class="x-2"></div>
+        </a>
+        <div class="gallery-lightbox-inner">
+            <img>
+            <p class="gallery-lightbox-caption">Космический телескоп «Джеймс Уэбб» с золотым зеркалом.</p>
+        </div>
+    </div>
+    <div id="lightbox-eagle" class="gallery-lightbox" aria-hidden="true">
+        <a href="#" class="gallery-lightbox-close" aria-label="Закрыть">
+            <div class="x-1"></div>
+            <div class="x-2"></div>
+        </a>
+        <div class="gallery-lightbox-inner">
+            <img>
+            <p class="gallery-lightbox-caption">Туманность Орла и знаменитые «Столпы Творения».</p>
+        </div>
+    </div>
+    <div id="lightbox-orion" class="gallery-lightbox" aria-hidden="true">
+        <a href="#" class="gallery-lightbox-close" aria-label="Закрыть">
+            <div class="x-1"></div>
+            <div class="x-2"></div>
+        </a>
+        <div class="gallery-lightbox-inner">
+            <img>
+            <p class="gallery-lightbox-caption">Туманность Ориона — область активного звездообразования.</p>
+        </div>
+    </div>
+    <div id="lightbox-rover" class="gallery-lightbox" aria-hidden="true">
+        <a href="#" class="gallery-lightbox-close" aria-label="Закрыть">
+            <div class="x-1"></div>
+            <div class="x-2"></div>
+        </a>
+        <div class="gallery-lightbox-inner">
+            <img>
+            <p class="gallery-lightbox-caption">Марсоход исследует каменистую поверхность Марса.</p>
+        </div>
+    </div>
+    <div id="lightbox-iss" class="gallery-lightbox" aria-hidden="true">
+        <a href="#" class="gallery-lightbox-close" aria-label="Закрыть">
+            <div class="x-1"></div>
+            <div class="x-2"></div>
+        </a>
+        <div class="gallery-lightbox-inner">
+            <img>
+            <p class="gallery-lightbox-caption">Международная космическая станция на орбите Земли.</p>
+        </div>
+    </div>
+    <div id="lightbox-rocket" class="gallery-lightbox" aria-hidden="true">
+        <a href="#" class="gallery-lightbox-close" aria-label="Закрыть">
+            <div class="x-1"></div>
+            <div class="x-2"></div>
+        </a>
+        <div class="gallery-lightbox-inner">
+            <img>
+            <p class="gallery-lightbox-caption">Ночной запуск ракеты с ярким факелом и дымовым шлейфом.</p>
+        </div>
+    </div>
+    <div id="lightbox-astronaut" class="gallery-lightbox" aria-hidden="true">
+        <a href="#" class="gallery-lightbox-close" aria-label="Закрыть">
+            <div class="x-1"></div>
+            <div class="x-2"></div>
+        </a>
+        <div class="gallery-lightbox-inner">
+            <img>
+            <p class="gallery-lightbox-caption">Астронавт во время выхода в открытый космос на фоне Земли.</p>
+        </div>
+    </div>
+    <div id="lightbox-galaxy" class="gallery-lightbox" aria-hidden="true">
+        <a href="#" class="gallery-lightbox-close" aria-label="Закрыть">
+            <div class="x-1"></div>
+            <div class="x-2"></div>
+        </a>
+        <div class="gallery-lightbox-inner">
+            <img>
+            <p class="gallery-lightbox-caption">Спиральная галактика в глубоком космосе с ярким ядром.</p>
+        </div>
+    </div>
+
+    <div id="back-to-top-wrap">
+        <a href="#gallery-page" class="back-to-top">⚓</a>
+    </div>
+
+    <footer>
+        <p>Created by Gamerplay3975 &copy 2026</p>
+    </footer>
+
+<div id="search-wrap">
+    <button id="search-sticker" type="button" tabindex="0">🔍</button>
+    <div id="search-panel">
+        <input id="search-input" type="text" placeholder="Поиск...">
+        <span id="search-counter"></span>
+        <button class="search-btn" id="search-prev">⇑</button>
+        <button class="search-btn" id="search-next">⇓</button>
+        <button class="search-btn" id="search-close" title="Закрыть">✕</button>
+    </div>
+</div>
+    <script src="scripts/search.js"></script>
+</body>
+
+</html>
